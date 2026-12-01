@@ -1,66 +1,117 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accessibility Audit Project</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise Accessible Dashboard</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 30px;
-            background: #f5f7fa;
-            color: #222;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        header, main {
-            background: white;
-            padding: 20px;
-            margin-bottom: 20px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+}
 
-        input, button {
-            padding: 10px;
-            font-size: 16px;
-        }
+header, footer {
+    background: white;
+    padding: 20px;
+    border-bottom: 1px solid #ddd;
+}
 
-        button:focus, input:focus, a:focus {
-            outline: 3px solid blue;
-            outline-offset: 3px;
-        }
+nav a {
+    margin: 12px;
+    color: #1557a0;
+}
 
-        button {
-            cursor: pointer;
-        }
-    </style>
+.container {
+    display: flex;
+    min-height: 75vh;
+}
+
+aside {
+    width: 220px;
+    padding: 20px;
+    background: #e8eff7;
+}
+
+main {
+    flex: 1;
+    padding: 25px;
+}
+
+section, article {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+input, select, button {
+    padding: 10px;
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+button {
+    cursor: pointer;
+}
+
+a:focus, button:focus, input:focus, select:focus {
+    outline: 3px solid #145db5;
+    outline-offset: 3px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.5);
+    display: grid;
+    place-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    max-width: 400px;
+    width: 90%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 650px) {
+    .container {
+        flex-direction: column;
+    }
+
+    aside {
+        width: 100%;
+    }
+}
+</style>
 </head>
 
 <body>
-    <header>
-        <h1>Accessibility Audit Project</h1>
-        <p>Website Accessibility Testing Dashboard</p>
-    </header>
 
-    <main>
-        <h2>Accessibility Testing</h2>
-
-        <form action="#" method="get">
-            <label for="search">Search:</label>
-            <input type="search" id="search" name="search">
-            <button type="submit">Search</button>
-        </form>
-
-        <h2>Audit Results</h2>
-        <p>Website: Wikipedia</p>
-        <p>Accessibility Score: 95%</p>
-        <p>Passed Audits: 28</p>
-        <p>Not Applicable: 34</p>
-
-        <a href="https://www.wikipedia.org/">Visit Wikipedia</a>
-    </main>
-</body>
-</html>
-```
+<header>
+    <h1>Enterprise
