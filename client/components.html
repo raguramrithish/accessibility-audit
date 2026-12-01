@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessible Components</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f9;padding:20px;color:#222}
+section,article{background:white;padding:20px;margin:15px 0;border:1px solid #ddd;border-radius:8px}
+button,input,select,textarea{padding:10px;margin:8px 0}
+:focus{outline:3px solid blue;outline-offset:3px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Reusable Dashboard Components</h1>
+<nav aria-label="Component navigation">
+<a href="index.html">Home</a>
+</nav>
+</header>
+
+<main>
+<section>
+<h2>Accessible Form Component</h2>
+<form>
+<fieldset>
+<legend>User Details</legend>
+<label for="username">Username</label><br>
+<input id="username" name="username" required minlength="3"><br>
+<label for="useremail">Email</label><br>
+<input id="useremail" name="email" type="email" required><br>
+<label for="role">Select Role</label><br>
+<select id="role" name="role" required>
+<option value="">Choose a role</option>
+<option>Admin</option>
+<option>Viewer</option>
+</select><br>
+<button type="submit">Submit</button>
+</fieldset>
+</form>
+</section>
+
+<section>
+<h2>Article Component</h2>
+<article>
+<h3>Accessibility</h3>
+<p>Reusable semantic HTML5 component.</p>
+</article>
+</section>
+
+<section>
+<h2>Modal Component</h2>
+<button id="open" type="button">Open Modal</button>
+<div id="modal" role="dialog" aria-modal="true"
+aria-labelledby="modalTitle" hidden>
+<h3 id="modalTitle">Information</h3>
+<p>Accessible modal component.</p>
+<button id="close" type="button">Close</button>
+</div>
+</section>
+</main>
+
+<footer>
+<p>Accessible Component Architecture</p>
+</footer>
+
+<script>
+const modal=document.getElementById("modal");
+const open=document.getElementById("open");
+const close=document.getElementById("close");
+
+open.onclick=()=>{
+modal.hidden=false;
+close.focus();
+};
+
+close.onclick=()=>{
+modal.hidden=true;
+open.focus();
+};
+
+modal.onkeydown=(e)=>{
+if(e.key==="Escape"){
+modal.hidden=true;
+open.focus();
+}
+};
+</script>
+</body>
+</html>
