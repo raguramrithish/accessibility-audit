@@ -1,0 +1,30 @@
+# ACCESSIBILITY FINDINGS REPORT
+
+**Website:** Wikipedia Homepage  
+**Tool:** Google Chrome Lighthouse
+
+## 1. Lighthouse Results
+- Accessibility Score: 95%
+- Passed Audits: 28
+- Not Applicable: 34
+- Failed Audits: None displayed
+
+## 2. Manual Inspection Results
+
+| Test | Result |
+|---|---|
+| Logo alt attribute | Further verification needed |
+| Search button | Passed |
+| Search input label | Passed |
+| Navigation link | Passed |
+| Keyboard navigation | Passed |
+
+## 3. Observations
+- Search button contains accessible text.
+- Search input has a screen-reader label.
+- Navigation link has visible text.
+- Keyboard focus highlight is visible.
+- Logo image has an empty alt attribute; its purpose needs verification.
+
+## 4. Conclusion
+The Wikipedia homepage achieved a 95% Lighthouse Accessibility score. The tested basic keyboard navigation and search controls worked successfully.
