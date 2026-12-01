@@ -4,10 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Accessible Dashboard</title>
+<title>Enterprise Accessible Dashboard</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -16,25 +18,26 @@ body {
     color: #222;
 }
 
-header {
+header, footer {
     background: white;
     padding: 20px;
     border-bottom: 1px solid #ddd;
 }
 
 nav a {
-    margin-right: 20px;
+    margin: 12px;
     color: #1557a0;
 }
 
 .container {
     display: flex;
+    min-height: 75vh;
 }
 
 aside {
     width: 220px;
-    background: #eaf1f8;
     padding: 20px;
+    background: #e8eff7;
 }
 
 main {
@@ -42,7 +45,7 @@ main {
     padding: 25px;
 }
 
-.card {
+section, article {
     background: white;
     padding: 20px;
     margin-bottom: 20px;
@@ -50,13 +53,18 @@ main {
     border-radius: 8px;
 }
 
-button, input {
+input, select, button {
     padding: 10px;
-    margin: 5px 0;
+    margin: 8px 0;
+    font-size: 16px;
 }
 
-button:focus, a:focus, input:focus {
-    outline: 3px solid blue;
+button {
+    cursor: pointer;
+}
+
+a:focus, button:focus, input:focus, select:focus {
+    outline: 3px solid #145db5;
     outline-offset: 3px;
 }
 
@@ -71,10 +79,34 @@ th, td {
     text-align: left;
 }
 
-footer {
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.5);
+    display: grid;
+    place-items: center;
+}
+
+.modal-content {
     background: white;
-    padding: 20px;
-    text-align: center;
+    padding: 25px;
+    border-radius: 8px;
+    max-width: 400px;
+    width: 90%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 650px) {
+    .container {
+        flex-direction: column;
+    }
+
+    aside {
+        width: 100%;
+    }
 }
 </style>
 </head>
@@ -83,6 +115,7 @@ footer {
 
 <header>
     <h1>Enterprise Dashboard</h1>
+
     <nav aria-label="Main navigation">
         <a href="#home">Home</a>
         <a href="#reports">Reports</a>
@@ -93,26 +126,37 @@ footer {
 <div class="container">
 
 <aside aria-label="Sidebar navigation">
-    <h2>Menu</h2>
-    <nav aria-label="Dashboard menu">
-        <p><a href="#home">Dashboard</a></p>
-        <p><a href="#reports">Analytics</a></p>
-        <p><a href="#contact">Settings</a></p>
+    <h2>Dashboard Menu</h2>
+    <nav aria-label="Sidebar menu">
+        <ul>
+            <li><a href="#home">Overview</a></li>
+            <li><a href="#reports">Analytics</a></li>
+            <li><a href="#contact">Settings</a></li>
+        </ul>
     </nav>
 </aside>
 
 <main id="home">
-    <section class="card">
+
+    <section>
         <h2>Dashboard Overview</h2>
-        <p>Welcome to the accessible dashboard.</p>
-        <p>Total Users: 1250</p>
-        <p>Active Projects: 24</p>
+
+        <article>
+            <h3>Total Users</h3>
+            <p>1,250 Active Users</p>
+        </article>
+
+        <article>
+            <h3>Active Projects</h3>
+            <p>24 Projects</p>
+        </article>
     </section>
 
-    <section class="card" id="reports">
+    <section id="reports">
         <h2>Project Reports</h2>
+
         <table>
-            <caption>Project Status Report</caption>
+            <caption>Project Status Information</caption>
             <thead>
                 <tr>
                     <th scope="col">Project</th>
@@ -120,6 +164,7 @@ footer {
                     <th scope="col">Progress</th>
                 </tr>
             </thead>
+
             <tbody>
                 <tr>
                     <td>Website</td>
@@ -135,34 +180,91 @@ footer {
         </table>
     </section>
 
-    <section class="card" id="contact">
-        <h2>Contact Form</h2>
+    <section id="contact">
+        <h2>Accessible Contact Form</h2>
+
         <form>
-            <label for="name">Name:</label><br>
-            <input type="text" id="name" required><br>
+            <fieldset>
+                <legend>Personal Information</legend>
 
-            <label for="email">Email:</label><br>
-            <input type="email" id="email" required><br>
+                <label for="name">Full Name</label><br>
+                <input type="text" id="name"
+                    name="name" required
+                    aria-label="Full Name"><br>
 
-            <button type="submit">Submit</button>
+                <label for="email">Email Address</label><br>
+                <input type="email" id="email"
+                    name="email" required
+                    aria-label="Email Address"><br>
+
+                <label for="message">Message</label><br>
+                <textarea id="message" name="message"
+                    rows="4" required
+                    aria-label="Your Message"></textarea><br>
+
+                <button type="submit">Submit</button>
+            </fieldset>
         </form>
     </section>
 
-    <section class="card">
-        <h2>Information</h2>
-        <button type="button"
-        onclick="document.getElementById('info').hidden = false">
-            Show Details
-        </button>
+    <section>
+        <h2>More Information</h2>
 
-        <p id="info" hidden>Accessible dashboard information.</p>
+        <button type="button" id="openModal">
+            Open Information Dialog
+        </button>
     </section>
+
 </main>
 </div>
 
 <footer>
-    <p>Accessibility Dashboard Project</p>
+    <p>Enterprise Accessibility Dashboard</p>
+    <p>Built with Semantic HTML5 and WCAG 2.1 practices.</p>
 </footer>
+
+<div class="modal" id="infoModal" hidden>
+    <div class="modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+        aria-describedby="modalDescription">
+
+        <h2 id="modalTitle">Dashboard Information</h2>
+
+        <p id="modalDescription">
+            This dashboard demonstrates accessible
+            semantic HTML5 components.
+        </p>
+
+        <button type="button" id="closeModal">
+            Close Dialog
+        </button>
+    </div>
+</div>
+
+<script>
+const modal = document.getElementById("infoModal");
+const openButton = document.getElementById("openModal");
+const closeButton = document.getElementById("closeModal");
+
+openButton.addEventListener("click", () => {
+    modal.hidden = false;
+    closeButton.focus();
+});
+
+closeButton.addEventListener("click", () => {
+    modal.hidden = true;
+    openButton.focus();
+});
+
+modal.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        modal.hidden = true;
+        openButton.focus();
+    }
+});
+</script>
 
 </body>
 </html>
