@@ -1,20 +1,66 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accessibility Audit</title>
+    <title>Accessibility Audit Project</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f5f7fa;
+            color: #222;
+        }
+
+        header, main {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button:focus, input:focus, a:focus {
+            outline: 3px solid blue;
+            outline-offset: 3px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
 </head>
+
 <body>
     <header>
         <h1>Accessibility Audit Project</h1>
+        <p>Website Accessibility Testing Dashboard</p>
     </header>
 
     <main>
-        <h2>Website Accessibility Testing</h2>
-        <label for="search">Search:</label>
-        <input type="search" id="search">
-        <button type="button">Search</button>
+        <h2>Accessibility Testing</h2>
+
+        <form action="#" method="get">
+            <label for="search">Search:</label>
+            <input type="search" id="search" name="search">
+            <button type="submit">Search</button>
+        </form>
+
+        <h2>Audit Results</h2>
+        <p>Website: Wikipedia</p>
+        <p>Accessibility Score: 95%</p>
+        <p>Passed Audits: 28</p>
+        <p>Not Applicable: 34</p>
+
+        <a href="https://www.wikipedia.org/">Visit Wikipedia</a>
     </main>
 </body>
 </html>
+```
