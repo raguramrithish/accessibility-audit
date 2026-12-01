@@ -1,0 +1,36 @@
+# Accessibility Keyboard Navigation Test
+
+**Website:** Wikipedia
+
+**Lighthouse Accessibility Score:** 95%
+
+| Test | Result |
+|---|---|
+| Tab Navigation | Passed |
+| Focus Highlight | Passed |
+| Search Box Access | Passed |
+| Link Activation using Enter | Passed |
+
+**Passed Audits:** 28
+
+**Not Applicable:** 34
+
+**Conclusion:** Basic keyboard navigation tests were successful.
+
+## Accessibility Findings Report
+
+**Website:** Wikipedia
+
+**Lighthouse Accessibility Score:** 95%
+
+**Passed Audits:** 28
+
+**Not Applicable:** 34
+
+**Keyboard Testing:**
+- Tab navigation – Passed
+- Focus visibility – Passed
+- Search box access – Passed
+- Link activation – Passed
+
+**Conclusion:** The tested Wikipedia page demonstrated good accessibility in Lighthouse and basic keyboard navigation tests.
