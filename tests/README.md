@@ -1,8 +1,17 @@
-# Accessibility Tests
+# Accessibility Testing
 
-Manual keyboard navigation tests:
-- Tab navigation
-- Shift + Tab navigation
-- Search box access
+## Testing Methods
+- Keyboard navigation using Tab
+- Reverse navigation using Shift + Tab
+- Keyboard focus visibility
+- Search input accessibility
+- Search button accessibility
 - Link activation using Enter
-- Focus visibility
+
+## Testing Tools
+- Google Chrome
+- Chrome DevTools
+- Lighthouse
+
+## Test Objective
+To evaluate keyboard accessibility and identify potential accessibility improvements.
