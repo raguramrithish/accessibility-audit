@@ -1,0 +1,169 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accessible Dashboard</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+}
+
+header {
+    background: white;
+    padding: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+nav a {
+    margin-right: 20px;
+    color: #1557a0;
+}
+
+.container {
+    display: flex;
+}
+
+aside {
+    width: 220px;
+    background: #eaf1f8;
+    padding: 20px;
+}
+
+main {
+    flex: 1;
+    padding: 25px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+button, input {
+    padding: 10px;
+    margin: 5px 0;
+}
+
+button:focus, a:focus, input:focus {
+    outline: 3px solid blue;
+    outline-offset: 3px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+
+footer {
+    background: white;
+    padding: 20px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Enterprise Dashboard</h1>
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#reports">Reports</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="container">
+
+<aside aria-label="Sidebar navigation">
+    <h2>Menu</h2>
+    <nav aria-label="Dashboard menu">
+        <p><a href="#home">Dashboard</a></p>
+        <p><a href="#reports">Analytics</a></p>
+        <p><a href="#contact">Settings</a></p>
+    </nav>
+</aside>
+
+<main id="home">
+    <section class="card">
+        <h2>Dashboard Overview</h2>
+        <p>Welcome to the accessible dashboard.</p>
+        <p>Total Users: 1250</p>
+        <p>Active Projects: 24</p>
+    </section>
+
+    <section class="card" id="reports">
+        <h2>Project Reports</h2>
+        <table>
+            <caption>Project Status Report</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Project</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Progress</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Website</td>
+                    <td>Completed</td>
+                    <td>100%</td>
+                </tr>
+                <tr>
+                    <td>Dashboard</td>
+                    <td>In Progress</td>
+                    <td>60%</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card" id="contact">
+        <h2>Contact Form</h2>
+        <form>
+            <label for="name">Name:</label><br>
+            <input type="text" id="name" required><br>
+
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" required><br>
+
+            <button type="submit">Submit</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Information</h2>
+        <button type="button"
+        onclick="document.getElementById('info').hidden = false">
+            Show Details
+        </button>
+
+        <p id="info" hidden>Accessible dashboard information.</p>
+    </section>
+</main>
+</div>
+
+<footer>
+    <p>Accessibility Dashboard Project</p>
+</footer>
+
+</body>
+</html>
+```
