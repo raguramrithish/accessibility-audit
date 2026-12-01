@@ -3,269 +3,135 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Enterprise Accessible Dashboard</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | Enterprise Portal</title>
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f6f9;
-    color: #222;
-}
-
-header, footer {
-    background: white;
-    padding: 20px;
-    border-bottom: 1px solid #ddd;
-}
-
-nav a {
-    margin: 12px;
-    color: #1557a0;
-}
-
-.container {
-    display: flex;
-    min-height: 75vh;
-}
-
-aside {
-    width: 220px;
-    padding: 20px;
-    background: #e8eff7;
-}
-
-main {
-    flex: 1;
-    padding: 25px;
-}
-
-section, article {
-    background: white;
-    padding: 20px;
-    margin-bottom: 20px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-}
-
-input, select, button {
-    padding: 10px;
-    margin: 8px 0;
-    font-size: 16px;
-}
-
-button {
-    cursor: pointer;
-}
-
-a:focus, button:focus, input:focus, select:focus {
-    outline: 3px solid #145db5;
-    outline-offset: 3px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-th, td {
-    padding: 12px;
-    border: 1px solid #ccc;
-    text-align: left;
-}
-
-.modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.5);
-    display: grid;
-    place-items: center;
-}
-
-.modal-content {
-    background: white;
-    padding: 25px;
-    border-radius: 8px;
-    max-width: 400px;
-    width: 90%;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-@media(max-width: 650px) {
-    .container {
-        flex-direction: column;
-    }
-
-    aside {
-        width: 100%;
-    }
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f9;color:#222}
+header,footer{background:white;padding:20px;border-bottom:1px solid #ddd}
+.layout{display:flex;min-height:75vh}
+aside{width:220px;padding:20px;background:#e8eff7}
+main{flex:1;padding:25px}
+section,article{background:white;padding:20px;margin-bottom:18px;border:1px solid #ddd;border-radius:8px}
+a,button,input{font-size:16px}
+a{color:#1557a0}
+button,input{padding:10px;margin:6px 0}
+:focus{outline:3px solid #145db5;outline-offset:3px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px;border:1px solid #ccc;text-align:left}
+.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center}
+.dialog{background:white;padding:25px;border-radius:8px;max-width:400px}
+[hidden]{display:none!important}
+@media(max-width:650px){.layout{flex-direction:column}aside{width:auto}}
 </style>
 </head>
-
 <body>
 
 <header>
-    <h1>Enterprise Dashboard</h1>
-
-    <nav aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#reports">Reports</a>
-        <a href="#contact">Contact</a>
-    </nav>
+<h1>Enterprise Dashboard</h1>
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
 </header>
 
-<div class="container">
-
-<aside aria-label="Sidebar navigation">
-    <h2>Dashboard Menu</h2>
-    <nav aria-label="Sidebar menu">
-        <ul>
-            <li><a href="#home">Overview</a></li>
-            <li><a href="#reports">Analytics</a></li>
-            <li><a href="#contact">Settings</a></li>
-        </ul>
-    </nav>
+<div class="layout">
+<aside>
+<h2>Dashboard Menu</h2>
+<nav aria-label="Sidebar navigation">
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Settings</a></li>
+</ul>
+</nav>
 </aside>
 
-<main id="home">
+<main>
+<section id="overview">
+<h2>Overview</h2>
+<article>
+<h3>Total Users</h3>
+<p>1,250 active users</p>
+</article>
+<article>
+<h3>Active Projects</h3>
+<p>24 projects</p>
+</article>
+</section>
 
-    <section>
-        <h2>Dashboard Overview</h2>
+<section id="projects">
+<h2>Project Details</h2>
+<table>
+<caption>Current Project Status</caption>
+<thead>
+<tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col">Progress</th></tr>
+</thead>
+<tbody>
+<tr><td>Website</td><td>Completed</td><td>100%</td></tr>
+<tr><td>Dashboard</td><td>In Progress</td><td>60%</td></tr>
+</tbody>
+</table>
+</section>
 
-        <article>
-            <h3>Total Users</h3>
-            <p>1,250 Active Users</p>
-        </article>
+<section id="contact">
+<h2>Contact Form</h2>
+<form>
+<fieldset>
+<legend>Contact Information</legend>
+<label for="name">Full Name</label><br>
+<input id="name" name="name" type="text" required><br>
+<label for="email">Email Address</label><br>
+<input id="email" name="email" type="email" required><br>
+<label for="message">Message</label><br>
+<textarea id="message" name="message" required></textarea><br>
+<button type="submit">Submit</button>
+</fieldset>
+</form>
+</section>
 
-        <article>
-            <h3>Active Projects</h3>
-            <p>24 Projects</p>
-        </article>
-    </section>
-
-    <section id="reports">
-        <h2>Project Reports</h2>
-
-        <table>
-            <caption>Project Status Information</caption>
-            <thead>
-                <tr>
-                    <th scope="col">Project</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Progress</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <tr>
-                    <td>Website</td>
-                    <td>Completed</td>
-                    <td>100%</td>
-                </tr>
-                <tr>
-                    <td>Dashboard</td>
-                    <td>In Progress</td>
-                    <td>60%</td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
-
-    <section id="contact">
-        <h2>Accessible Contact Form</h2>
-
-        <form>
-            <fieldset>
-                <legend>Personal Information</legend>
-
-                <label for="name">Full Name</label><br>
-                <input type="text" id="name"
-                    name="name" required
-                    aria-label="Full Name"><br>
-
-                <label for="email">Email Address</label><br>
-                <input type="email" id="email"
-                    name="email" required
-                    aria-label="Email Address"><br>
-
-                <label for="message">Message</label><br>
-                <textarea id="message" name="message"
-                    rows="4" required
-                    aria-label="Your Message"></textarea><br>
-
-                <button type="submit">Submit</button>
-            </fieldset>
-        </form>
-    </section>
-
-    <section>
-        <h2>More Information</h2>
-
-        <button type="button" id="openModal">
-            Open Information Dialog
-        </button>
-    </section>
-
+<section>
+<h2>More Information</h2>
+<button type="button" id="openModal">Open Dialog</button>
+</section>
 </main>
 </div>
 
 <footer>
-    <p>Enterprise Accessibility Dashboard</p>
-    <p>Built with Semantic HTML5 and WCAG 2.1 practices.</p>
+<p>Enterprise Dashboard – Accessibility Project</p>
 </footer>
 
-<div class="modal" id="infoModal" hidden>
-    <div class="modal-content"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modalTitle"
-        aria-describedby="modalDescription">
-
-        <h2 id="modalTitle">Dashboard Information</h2>
-
-        <p id="modalDescription">
-            This dashboard demonstrates accessible
-            semantic HTML5 components.
-        </p>
-
-        <button type="button" id="closeModal">
-            Close Dialog
-        </button>
-    </div>
+<div class="modal" id="modal" hidden>
+<div class="dialog" role="dialog" aria-modal="true"
+aria-labelledby="dialogTitle">
+<h2 id="dialogTitle">Information</h2>
+<p>This is an accessible dashboard dialog.</p>
+<button type="button" id="closeModal">Close</button>
+</div>
 </div>
 
 <script>
-const modal = document.getElementById("infoModal");
-const openButton = document.getElementById("openModal");
-const closeButton = document.getElementById("closeModal");
+const modal=document.getElementById("modal");
+const open=document.getElementById("openModal");
+const close=document.getElementById("closeModal");
 
-openButton.addEventListener("click", () => {
-    modal.hidden = false;
-    closeButton.focus();
+open.addEventListener("click",()=>{
+modal.hidden=false;
+close.focus();
 });
 
-closeButton.addEventListener("click", () => {
-    modal.hidden = true;
-    openButton.focus();
+close.addEventListener("click",()=>{
+modal.hidden=true;
+open.focus();
 });
 
-modal.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-        modal.hidden = true;
-        openButton.focus();
-    }
+modal.addEventListener("keydown",e=>{
+if(e.key==="Escape"){
+modal.hidden=true;
+open.focus();
+}
 });
 </script>
-
 </body>
 </html>
 ```
